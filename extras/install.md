@@ -8,7 +8,8 @@ This document outlines the steps required to install the **ML_SynthTools_Lib** l
 1. [Installation on Arduino IDE (Windows)](#installation-on-arduino-ide-windows)
 2. [Installation on Arduino IDE (Ubuntu)](#installation-on-arduino-ide-ubuntu)
 3. [Installation via PlatformIO](#installation-via-platformio)
-4. [Troubleshooting](#troubleshooting)
+4. [RP2040 / RP2350 (Raspberry Pi Pico / Pico 2) board core](#rp2040--rp2350-raspberry-pi-pico--pico-2-board-core)
+5. [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -78,6 +79,23 @@ cp -r ML_SynthTools_Lib ~/Arduino/libraries/
 ## Installation via PlatformIO
 
 todo
+
+## RP2040 / RP2350 (Raspberry Pi Pico / Pico 2) board core
+
+ML_SynthTools_Lib ships precompiled binaries for RP2040 and RP2350
+(`libML_SynthTools_RP2040.a`, `libML_SynthTools_RP2350.a`), but you still need
+the board core installed before they will link:
+
+1. In Arduino IDE `Preferences`, add this Additional Boards Manager URL:
+   ```
+   https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
+   ```
+2. Install **"Raspberry Pi Pico/RP2040"** (by Earle F. Philhower, III) from
+   `Tools` -> `Board` -> `Boards Manager`.
+
+For a full walkthrough (board settings, wiring, uploading sample data, etc.)
+tailored to the sampler example project, see
+[ml_synth_sampler_example/doc/rp2040_arduino_ide_setup.md](https://github.com/marcel-licence/ml_synth_sampler_example/blob/main/doc/rp2040_arduino_ide_setup.md).
 
 ## Troubleshooting
 
